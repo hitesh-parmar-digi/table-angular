@@ -6,7 +6,10 @@ import { AgGridTableComponent } from './components/aggrid-table';
 
 @Component({
   selector: 'app-root',
-  imports: [TabularTableComponent, AgGridTableComponent],
+  imports: [
+    AgGridTableComponent,
+    // TabularTableComponent
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

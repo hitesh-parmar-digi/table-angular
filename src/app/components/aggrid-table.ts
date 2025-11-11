@@ -11,12 +11,27 @@ import {
 } from 'ag-grid-community';
 import { AgGridAngular } from 'ag-grid-angular';
 import { CommonModule } from '@angular/common';
+import { NgxJsonViewerModule } from 'ngx-json-viewer';
 
 @Component({
   selector: 'app-ag-grid-table',
-  imports: [AgGridAngular, CommonModule],
+  imports: [AgGridAngular, CommonModule, NgxJsonViewerModule],
   standalone: true,
   templateUrl: './ag-grid-table.component.html',
+  styles: [
+    `
+      /*
+        Use ::ng-deep to "reach into" the ngx-json-viewer component
+        and override its internal styling.
+      */
+      :host ::ng-deep ngx-json-viewer > section {
+        /* The ">" combinator ensures this ONLY applies to the direct
+          child <section> and not the nested ones.
+        */
+        overflow: auto !important;
+      }
+    `,
+  ],
 })
 export class AgGridTableComponent implements OnInit {
   public theme = themeQuartz;
@@ -24,6 +39,9 @@ export class AgGridTableComponent implements OnInit {
   // Define signals for data and column definitions
   tableData = signal<any[]>([]);
   columnDefs = signal<ColDef[]>([]);
+
+  // signal to track the current view
+  currentView = signal<'table' | 'json'>('table');
 
   // Signals for our new toolbar
   showColumnToggle = signal(false);
@@ -97,6 +115,10 @@ export class AgGridTableComponent implements OnInit {
     });
 
     this.allColumns.set(columnState);
+  }
+
+  toggleView() {
+    this.currentView.update((view) => (view === 'table' ? 'json' : 'table'));
   }
 
   /**

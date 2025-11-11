@@ -1,7 +1,10 @@
+<!-- Toolbar with all three buttons -->
 <div class="grid-toolbar" style="margin-bottom: 10px; display: flex; gap: 10px; align-items: center;">
   
+  <!-- Export Button -->
   <button (click)="exportToCsv()">Export to CSV</button>
 
+  <!-- Column Toggle Button & Dropdown Wrapper -->
   <div class="column-toggle-wrapper" style="position: relative;">
     
     <button (click)="toggleColumnList()">Show/Hide Columns</button>
@@ -25,14 +28,34 @@
       </div>
     }
   </div>
+
+  <!-- View Toggle Button -->
+  <button (click)="toggleView()">
+    View {{ currentView() === 'table' ? 'JSON' : 'Table' }}
+  </button>
 </div>
 
-<ag-grid-angular
-  style="width: 100%; height: 500px;"
-  class="ag-theme-quartz"
-  [rowData]="tableData()"
-  [columnDefs]="columnDefs()"
-  [suppressFieldDotNotation]="true"
-  (gridReady)="onGridReady($event)"
->
-</ag-grid-angular>
+<!-- View Container -->
+<div class="view-container" style="width: 100%; height: 500px;">
+  
+  <!-- The AG Grid -->
+  <ag-grid-angular
+    style="width: 100%; height: 100%;"
+    [style.display]="currentView() === 'table' ? 'block' : 'none'"
+    class="ag-theme-quartz"
+    [rowData]="tableData()"
+    [columnDefs]="columnDefs()"
+    [suppressFieldDotNotation]="true"
+    (gridReady)="onGridReady($event)"
+  >
+  </ag-grid-angular>
+
+  <!-- The NGX JSON Viewer -->
+  <ngx-json-viewer 
+    [json]="tableData()" 
+    [expanded]="false"
+    [style.display]="currentView() === 'json' ? 'block' : 'none'"
+    style="height: 100%; border: 1px solid #ccc; padding: 10px; box-sizing: border-box;"
+  >
+  </ngx-json-viewer>
+</div>
